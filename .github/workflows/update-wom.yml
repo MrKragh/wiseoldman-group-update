@@ -15,7 +15,7 @@ jobs:
           WOM_CODE: ${{ secrets.WOM_VERIFICATION_CODE }}
           WOM_GROUP_ID: ${{ vars.WOM_GROUP_ID }}
         run: |
-          curl --fail-with-body -X POST "https://api.wiseoldman.net/v2/groups/{WOM_GROUP_ID}/update-all" \
+          curl --fail-with-body -X POST "https://api.wiseoldman.net/v2/groups/${{ env.WOM_GROUP_ID}}/update-all" \
             -H "Content-Type: application/json" \
             -H "User-Agent: Group Updater (+${{ github.server_url }}/${{ github.repository }})" \
-            -d "{\"verificationCode\": \"$WOM_CODE\"}"
+            -d "{\"verificationCode\": \"${{ env.WOM_CODE }}\"}"
